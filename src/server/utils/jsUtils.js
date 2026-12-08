@@ -2,7 +2,7 @@
 
 var fs = require('fs'),
     path = require('path'),
-    glob = require('glob');
+    glob = require('glob').glob;
 
 var DEFAULT_ASYNC_RETRY_ATTEMPTS = 2;
 
@@ -198,27 +198,13 @@ function getAppDataPath() {
 function getMtimeForFiles(dir) {
     let files = {};
 
-    return new Promise((resolve, reject) => {
-        glob('**/*', { cwd: dir }, (err, rawFiles) => {
-            if (err) {
-                return reject(err);
-            }
-
-            let filePromises = [];
-
-            rawFiles.forEach(file => {
-                file = path.join(dir, file);
-    
-                filePromises.push(fs.promises.stat(file)
-                    .then(stats => {
-                        files[file] = new Date(stats.mtime).getTime();
-                    })
-                );
+    return glob('**/*', { cwd: dir })
+        .then(rawFiles => Promise.all(rawFiles.map(file => {
+            file = path.join(dir, file);
+            return fs.promises.stat(file).then(stats => {
+                files[file] = stats.mtime.getTime();
             });
-
-            resolve(Promise.all(filePromises));
-        });
-    })
+        })))
         .then(() => {
             return files;
         });

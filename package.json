@@ -72,6 +72,10 @@
       "js-yaml": "^5.4.1"
     },
     "flatted": "^3.4.2",
+    "flat-cache": {
+      "rimraf": "^5.0.10"
+    },
+    "glob": "$glob",
     "js-yaml": "^5.4.1",
     "gulp-eslint": {
       "eslint": {
