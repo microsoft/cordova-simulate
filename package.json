@@ -91,6 +91,6 @@
     "update-loc": "node ./tools/i18n/update",
     "eslint": "npx eslint .",
     "prepare": "husky install",
-    "test": "node --experimental-global-webcrypto ./node_modules/mocha/bin/mocha.js ./test/*.js --ui tdd --timeout 100000 --reporter mocha-multi-reporters --reporter-options configFile=./test/mochaReporterConfig.json"
+    "test": "node --experimental-global-webcrypto ./node_modules/mocha/bin/mocha.js ./test --extension js --ui tdd --timeout 100000 --reporter mocha-multi-reporters --reporter-options configFile=./test/mochaReporterConfig.json"
   }
 }
