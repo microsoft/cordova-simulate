@@ -79,7 +79,8 @@
       }
     },
     "mocha": {
-      "js-yaml": "^4.3.2"
+      "js-yaml": "^4.3.2",
+      "minimatch": "^11.0.10"
     },
     "qs": "git+https://github.com/ljharb/qs.git#2471b66ae696a8a10915c01453ae2c0f139a5adc",
     "serialize-javascript": "^7.1.4",
@@ -90,6 +91,6 @@
     "update-loc": "node ./tools/i18n/update",
     "eslint": "npx eslint .",
     "prepare": "husky install",
-    "test": "node --experimental-global-webcrypto ./node_modules/mocha/bin/mocha.js ./test/*.js --ui tdd --timeout 100000 --reporter mocha-multi-reporters --reporter-options configFile=./test/mochaReporterConfig.json"
+    "test": "node --experimental-global-webcrypto ./node_modules/mocha/bin/mocha.js ./test --extension js --ui tdd --timeout 100000 --reporter mocha-multi-reporters --reporter-options configFile=./test/mochaReporterConfig.json"
   }
 }
