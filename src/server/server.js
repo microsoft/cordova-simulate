@@ -430,15 +430,19 @@ var parseStartPage = function (projectRoot) {
         throw new Error('Cannot find project config file: ' + configFile);
     }
 
-    var startPageRegexp = /<content\s+src\s*=\s*"(.+)"\s*\/>/ig,
+    var startPageRegexp = /<content\s+src\s*=\s*(["'])([\s\S]*?)\1\s*\/>/ig,
         configFileContent = fs.readFileSync(configFile);
 
-    var match = startPageRegexp.exec(configFileContent);
-    if (match) {
-        return match[1];
+    var match = startPageRegexp.exec(configFileContent),
+        startPage = match ? match[2] : 'index.html';
+
+    if (!startPage || /[^a-z0-9_./~-]/i.test(startPage)
+        || startPage.charAt(0) === '/'
+        || startPage.split('/').includes('..')) {
+        throw new Error('Content src must be a relative path using only letters, numbers, ".", "_", "-", "~", and "/": ' + startPage);
     }
 
-    return 'index.html'; // default uri
+    return startPage;
 };
 
 function processPluginHtml(htmlFile, pluginId, lang) {
