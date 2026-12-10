@@ -12,8 +12,13 @@ var defaultPlatform = 'browser';
 var defaultSerial = '123456789';
 
 function assertSafeObjectKey(key, keyName) {
-    if (key === '__proto__' || key === 'constructor' || key === 'prototype') {
+    if (typeof key !== 'string') {
         throw new Error('Invalid ' + keyName + ': ' + key);
+    }
+
+    var normalizedKey = String(key);
+    if (normalizedKey === '__proto__' || normalizedKey === 'constructor' || normalizedKey === 'prototype') {
+        throw new Error('Invalid ' + keyName + ': ' + normalizedKey);
     }
 }
 
